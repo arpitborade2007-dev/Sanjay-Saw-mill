@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanjay Saw Mill – Premium Teak Furniture, Amravati</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --wood:#8B5E3C;--wood-light:#C4895A;--wood-dark:#2E1505;
+      --cream:#FAF5EE;--cream2:#F2E8D9;--cream3:#E0CDB3;
+      --gold:#B8832A;--gold-light:#D4A855;
+      --text:#2C1A0E;--text2:#5C3D22;--text3:#8B6040;
+      --white:#FFFFFF;
+      --ff:'Playfair Display',Georgia,serif;
+      --fs:'Jost',sans-serif;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:var(--fs);background:var(--cream);color:var(--text);overflow-x:hidden}
+
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:70px;background:rgba(20,8,2,0.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(180,130,60,.18)}
+    .nav-logo{font-family:var(--ff);font-size:20px;color:var(--gold-light);letter-spacing:1px;text-decoration:none}
+    .nav-logo span{color:#e8d5bb;font-style:italic}
+    .nav-links{display:flex;gap:32px;list-style:none}
+    .nav-links a{color:rgba(250,245,238,.65);text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:400;transition:color .2s}
+    .nav-links a:hover{color:var(--gold-light)}
+    .nav-cta{background:var(--gold);color:#fff;border:none;padding:10px 22px;font-family:var(--fs);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:background .2s}
+    .nav-cta:hover{background:var(--gold-light)}
+
+    /* HERO */
+    .hero{min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:center}
+    .hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1800&auto=format&fit=crop&q=80');background-size:cover;background-position:center;filter:brightness(.35)}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(105deg,rgba(20,8,2,.92) 0%,rgba(20,8,2,.65) 55%,rgba(20,8,2,.3) 100%)}
+    .hero-content{position:relative;z-index:2;padding:140px 64px 80px;max-width:680px}
+    .hero-eyebrow{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold-light);margin-bottom:24px}
+    .hero-title{font-family:var(--ff);font-size:clamp(44px,5.5vw,78px);line-height:1.05;color:#FAF5EE;margin-bottom:28px}
+    .hero-title em{color:var(--gold-light);font-style:italic;display:block}
+    .hero-desc{font-size:16px;line-height:1.85;color:rgba(250,245,238,.6);max-width:430px;margin-bottom:48px;font-weight:300}
+    .hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+    .btn-primary{background:var(--gold);color:#fff;border:none;padding:16px 36px;font-family:var(--fs);font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .25s;text-decoration:none;display:inline-block}
+    .btn-primary:hover{background:var(--gold-light);transform:translateY(-2px)}
+    .btn-ghost{border:1px solid rgba(250,245,238,.3);color:rgba(250,245,238,.8);padding:15px 36px;font-family:var(--fs);font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;background:transparent;transition:all .25s;text-decoration:none;display:inline-block}
+    .btn-ghost:hover{border-color:var(--gold-light);color:var(--gold-light)}
+    .hero-stats{display:flex;gap:48px;margin-top:60px;padding-top:48px;border-top:1px solid rgba(180,130,60,.2)}
+    .hero-stat-num{font-family:var(--ff);font-size:38px;color:var(--gold-light);line-height:1}
+    .hero-stat-lbl{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(250,245,238,.4);margin-top:6px}
+    .scroll-hint{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(250,245,238,.3);font-size:10px;letter-spacing:2px;text-transform:uppercase;z-index:2}
+    .scroll-line{width:1px;height:36px;background:linear-gradient(to bottom,rgba(180,130,60,.6),transparent);animation:sp 2s ease-in-out infinite}
+    @keyframes sp{0%,100%{opacity:.4}50%{opacity:1}}
+
+    /* TRUST BAR */
+    .trust-bar{background:var(--wood-dark);border-bottom:1px solid rgba(180,130,60,.12);padding:18px 48px;display:flex;align-items:center;justify-content:center;gap:56px;flex-wrap:wrap}
+    .trust-item{display:flex;align-items:center;gap:10px;color:rgba(250,245,238,.5);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+    .trust-item svg{color:var(--gold);flex-shrink:0}
+
+    /* SECTIONS */
+    section{padding:96px 48px}
+    .eyebrow{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+    .sec-title{font-family:var(--ff);font-size:clamp(30px,3.5vw,50px);color:var(--wood-dark);line-height:1.15;margin-bottom:18px}
+    .sec-title em{color:var(--gold);font-style:italic}
+    .sec-sub{font-size:15px;color:var(--text3);line-height:1.85;font-weight:300}
+    .gold-bar{width:44px;height:2px;background:var(--gold);margin-bottom:28px}
+
+    /* ABOUT */
+    .about-wrap{background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+    .about-photo-stack{position:relative;height:520px}
+    .about-photo-main{position:absolute;top:0;left:0;right:60px;bottom:60px;object-fit:cover;width:calc(100% - 60px);height:calc(100% - 60px)}
+    .about-photo-accent{position:absolute;bottom:0;right:0;width:200px;height:200px;object-fit:cover;border:4px solid var(--cream);box-shadow:0 8px 32px rgba(0,0,0,.15)}
+    .about-badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+    .about-badge{background:var(--cream2);border:1px solid var(--cream3);color:var(--text3);padding:7px 14px;font-size:11px;letter-spacing:1px}
+    .about-points{margin-top:28px;display:flex;flex-direction:column;gap:18px}
+    .apoint{display:flex;gap:14px;align-items:flex-start}
+    .apoint-icon{width:38px;height:38px;background:var(--cream2);border:1px solid var(--cream3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .apoint-text h4{font-size:13px;font-weight:500;color:var(--wood-dark);margin-bottom:3px;letter-spacing:.5px}
+    .apoint-text p{font-size:13px;color:var(--text3);line-height:1.6}
+
+    /* PRODUCTS */
+    .products-wrap{background:var(--cream2)}
+    .prod-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;margin-bottom:40px}
+    .cat-filter{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+    .cat-btn{padding:9px 20px;border:1px solid var(--cream3);background:transparent;font-family:var(--fs);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .2s;color:var(--text3)}
+    .cat-btn.active,.cat-btn:hover{background:var(--wood-dark);color:var(--cream);border-color:var(--wood-dark)}
+    .products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--cream3)}
+    .pcard{background:var(--cream);cursor:pointer;position:relative;overflow:hidden;border-top:3px solid transparent;transition:border-color .25s}
+    .pcard:hover{border-top-color:var(--gold)}
+    .pcard-img{width:100%;height:220px;object-fit:cover;display:block;transition:transform .5s}
+    .pcard:hover .pcard-img{transform:scale(1.04)}
+    .pcard-overlay{position:absolute;inset:0;background:rgba(20,8,2,.85);opacity:0;transition:opacity .3s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:2}
+    .pcard:hover .pcard-overlay{opacity:1}
+    .pcard-overlay-title{font-family:var(--ff);font-size:20px;color:var(--cream);font-style:italic;text-align:center;padding:0 20px}
+    .pcard-overlay-action{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-light);border:1px solid rgba(180,130,60,.4);padding:8px 20px;transition:all .2s}
+    .pcard-overlay-action:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+    .pcard-body{padding:24px 22px 26px}
+    .pcard-cat{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+    .pcard-title{font-family:var(--ff);font-size:20px;color:var(--wood-dark);margin-bottom:10px;line-height:1.25}
+    .pcard-desc{font-size:13px;color:var(--text3);line-height:1.7;font-weight:300}
+    .pcard-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+    .pcard-tag{font-size:10px;letter-spacing:.8px;text-transform:uppercase;background:var(--cream2);padding:4px 9px;color:var(--text3);border:1px solid var(--cream3)}
+
+    /* GALLERY STRIP */
+    .gallery-strip{background:var(--wood-dark);padding:0;overflow:hidden;display:flex;height:300px}
+    .gallery-strip img{flex:1;object-fit:cover;min-width:0;transition:flex .4s ease;filter:brightness(.7) saturate(.8)}
+    .gallery-strip img:hover{flex:3;filter:brightness(.9) saturate(1)}
+
+    /* CRAFT */
+    .craft-wrap{background:var(--wood-dark);color:var(--cream);text-align:center}
+    .craft-wrap .sec-title{color:var(--cream)}
+    .craft-wrap .sec-sub{color:rgba(250,245,238,.55);margin:0 auto 56px;max-width:520px}
+    .craft-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(255,255,255,.04);margin-top:48px}
+    .cstep{background:rgba(20,8,2,.55);padding:36px 24px;text-align:center;border-top:2px solid transparent;transition:all .3s;cursor:default}
+    .cstep:hover{border-top-color:var(--gold-light);background:rgba(20,8,2,.85)}
+    .cstep-num{font-family:var(--ff);font-size:44px;color:rgba(180,130,60,.12);line-height:1;margin-bottom:18px}
+    .cstep-title{font-family:var(--ff);font-size:17px;color:var(--cream);margin-bottom:8px}
+    .cstep-desc{font-size:12px;color:rgba(250,245,238,.45);line-height:1.75}
+
+    /* TESTIMONIALS */
+    .testi-wrap{background:var(--cream)}
+    .testi-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;-ms-overflow-style:none;scrollbar-width:none}
+    .testi-track::-webkit-scrollbar{display:none}
+    .tcard{background:var(--cream2);border:1px solid var(--cream3);padding:32px;min-width:320px;scroll-snap-align:start;flex-shrink:0}
+    .tcard-stars{color:var(--gold);font-size:13px;letter-spacing:2px;margin-bottom:16px}
+    .tcard-text{font-family:var(--ff);font-size:15px;font-style:italic;color:var(--text);line-height:1.75;margin-bottom:22px}
+    .tcard-author{display:flex;align-items:center;gap:12px}
+    .tcard-avatar{width:38px;height:38px;border-radius:50%;background:var(--wood-dark);display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:13px;color:var(--gold-light);flex-shrink:0}
+    .tcard-name{font-size:13px;font-weight:500;color:var(--wood-dark)}
+    .tcard-loc{font-size:11px;color:var(--text3);margin-top:2px;letter-spacing:.5px}
+
+    /* CONTACT */
+    .contact-wrap{background:var(--cream2);display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+    .contact-info h2{font-family:var(--ff);font-size:clamp(26px,3vw,42px);color:var(--wood-dark);margin-bottom:12px;line-height:1.2}
+    .contact-info h2 em{color:var(--gold);font-style:italic}
+    .contact-info>p{font-size:14px;color:var(--text3);line-height:1.8;margin-bottom:32px;font-weight:300}
+    .ccontacts{display:flex;flex-direction:column;gap:12px}
+    .ccard{background:var(--cream);border:1px solid var(--cream3);padding:16px 20px;display:flex;align-items:center;gap:14px;transition:all .2s;cursor:pointer;text-decoration:none}
+    .ccard:hover{border-color:var(--gold);transform:translateX(4px)}
+    .ccard-icon{width:42px;height:42px;background:var(--wood-dark);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .ccard-icon svg{width:18px;height:18px;color:var(--gold-light)}
+    .ccard-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-bottom:3px}
+    .ccard-val{font-size:13px;color:var(--wood-dark);font-weight:500;line-height:1.45}
+    .wa-btn{background:#1A6B34;color:#fff;border:none;padding:15px 24px;font-family:var(--fs);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;text-decoration:none;width:100%}
+    .wa-btn:hover{background:#14572A}
+    .cform{background:var(--cream);border:1px solid var(--cream3);padding:36px}
+    .cform h3{font-family:var(--ff);font-size:20px;color:var(--wood-dark);margin-bottom:24px}
+    .fgroup{margin-bottom:16px}
+    .fgroup label{display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-bottom:7px}
+    .fgroup input,.fgroup select,.fgroup textarea{width:100%;background:var(--cream2);border:1px solid var(--cream3);padding:11px 14px;font-family:var(--fs);font-size:13px;color:var(--text);outline:none;transition:border-color .2s}
+    .fgroup input:focus,.fgroup select:focus,.fgroup textarea:focus{border-color:var(--gold)}
+    .fgroup textarea{resize:vertical;min-height:100px}
+    .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .fsub{background:var(--gold);color:#fff;border:none;padding:13px;font-family:var(--fs);font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;width:100%;transition:background .2s;margin-top:6px}
+    .fsub:hover{background:var(--gold-light)}
+    .fsuccess{display:none;background:rgba(26,107,52,.08);border:1px solid rgba(26,107,52,.2);padding:14px;text-align:center;color:#1A6B34;font-size:13px;margin-top:12px;line-height:1.5}
+
+    /* FOOTER */
+    footer{background:var(--wood-dark);color:rgba(250,245,238,.45);padding:60px 48px 32px}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:56px;margin-bottom:44px}
+    .footer-brand{font-family:var(--ff);font-size:20px;color:var(--gold-light);margin-bottom:14px}
+    .footer-brand span{color:#e8d5bb;font-style:italic}
+    .footer-tagline{font-size:12px;line-height:1.8;max-width:240px;font-weight:300}
+    .footer-col h4{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(250,245,238,.35);margin-bottom:18px}
+    .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+    .footer-col ul li a{color:rgba(250,245,238,.5);text-decoration:none;font-size:12px;transition:color .2s}
+    .footer-col ul li a:hover{color:var(--gold-light)}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.05);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    .footer-copy{font-size:11px;letter-spacing:.3px}
+
+    /* FADE IN */
+    .fi{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+    .fi.vis{opacity:1;transform:none}
+
+    /* MOBILE */
+    @media(max-width:900px){
+      nav{padding:0 20px}
+      .nav-links{display:none}
+      section{padding:64px 20px}
+      .about-wrap,.contact-wrap{grid-template-columns:1fr;gap:40px}
+      .products-grid{grid-template-columns:1fr 1fr}
+      .craft-steps{grid-template-columns:1fr 1fr}
+      .footer-grid{grid-template-columns:1fr;gap:36px}
+      .trust-bar{gap:20px;padding:16px 20px}
+      .frow{grid-template-columns:1fr}
+      .about-photo-stack{height:320px}
+      .gallery-strip{height:180px}
+      .hero-content{padding:110px 20px 60px}
+    }
+    @media(max-width:560px){
+      .products-grid,.craft-steps{grid-template-columns:1fr}
+      .hero-stats{gap:28px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Sanjay <span>Saw Mill</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#craft">Craftsmanship</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get a Quote</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Amravati's Premier Teak Craftsmen since 1995</p>
+    <h1 class="hero-title">Where Wood<br><em>Becomes Art</em></h1>
+    <p class="hero-desc">Handcrafted teak wood furniture built with decades of expertise — from ornate wooden doors to exquisite mandirs, each piece is a lifetime investment.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">Explore Products</a>
+      <a href="#contact" class="btn-ghost">Request a Quote</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">25+</div><div class="hero-stat-lbl">Years of Craft</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">500+</div><div class="hero-stat-lbl">Happy Homes</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">100%</div><div class="hero-stat-lbl">Teak Grade A</div></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div><span>Scroll</span></div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Premium Grade-A Teak</div>
+  <div class="trust-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 25+ Years Experience</div>
+  <div class="trust-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> 500+ Satisfied Families</div>
+  <div class="trust-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Custom Orders Welcome</div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-wrap" id="about">
+  <div class="about-photo-stack fi">
+    <img class="about-photo-main" src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&auto=format&fit=crop&q=80" alt="Teak wood furniture craftsmanship" loading="lazy">
+    <img class="about-photo-accent" src="https://images.unsplash.com/photo-1538688525198-9b88f6f53126?w=400&auto=format&fit=crop&q=80" alt="Teak wood detail" loading="lazy">
+  </div>
+  <div class="fi">
+    <p class="eyebrow">Our Story</p>
+    <div class="gold-bar"></div>
+    <h2 class="sec-title">Rooted in <em>Craft</em>,<br>Built with Pride</h2>
+    <p class="sec-sub" style="margin-bottom:12px">Located at Nehru Timber Market, Gandhi Nagar, Amravati — Sanjay Saw Mill has been a trusted name in premium teak furniture for over 25 years. We source only the finest Grade-A teak and shape it with skill passed down through generations.</p>
+    <div class="about-points">
+      <div class="apoint"><div class="apoint-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div class="apoint-text"><h4>Locally Trusted in Amravati</h4><p>Hundreds of homes and offices across Vidarbha furnished with pride and care.</p></div></div>
+      <div class="apoint"><div class="apoint-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div class="apoint-text"><h4>Uncompromising Quality</h4><p>Every plank hand-selected. Every joint crafted to last generations — no shortcuts.</p></div></div>
+      <div class="apoint"><div class="apoint-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 0 1 21 12M4.93 4.93A10 10 0 0 0 3 12"/></svg></div><div class="apoint-text"><h4>Fully Custom Orders</h4><p>Bring your own design. We specialise in bespoke pieces made to your exact specifications.</p></div></div>
+    </div>
+    <div class="about-badge-row" style="margin-top:24px">
+      <span class="about-badge">Teak Specialists</span>
+      <span class="about-badge">Nehru Timber Market</span>
+      <span class="about-badge">Custom Work</span>
+      <span class="about-badge">Residential & Commercial</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-wrap" id="products">
+  <div class="prod-header fi">
+    <div>
+      <p class="eyebrow">Our Collection</p>
+      <div class="gold-bar"></div>
+      <h2 class="sec-title">Teak Furniture <em>Catalogue</em></h2>
+    </div>
+    <p style="font-size:13px;color:var(--text3);max-width:280px;font-weight:300;line-height:1.75">Each piece made to order — crafted with care, finished to perfection.</p>
+  </div>
+  <div class="cat-filter fi">
+    <button class="cat-btn active" onclick="filterCat(this,'all')">All</button>
+    <button class="cat-btn" onclick="filterCat(this,'doors')">Doors & Frames</button>
+    <button class="cat-btn" onclick="filterCat(this,'beds')">Beds</button>
+    <button class="cat-btn" onclick="filterCat(this,'tables')">Tables</button>
+    <button class="cat-btn" onclick="filterCat(this,'temple')">Mandirs</button>
+    <button class="cat-btn" onclick="filterCat(this,'custom')">Custom</button>
+  </div>
+  <div class="products-grid" id="pgrid">
+
+    <!-- Wooden Doors -->
+    <div class="pcard fi" data-cat="doors">
+      <div class="pcard-overlay">
+        <span class="pcard-overlay-title">Solid Teak Doors</span>
+        <span class="pcard-overlay-action" onclick="enquireWA('Solid Teak Doors')">Enquire on WhatsApp</span>
+      </div>
+      <img class="pcard-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&auto=format&fit=crop&q=75" alt="Solid teak wood door" loading="lazy">
+      <div class="pcard-body">
+        <p class="pcard-cat">Doors & Frames</p>
+        <h3 class="pcard-title">Solid Teak Doors</h3>
+        <p class="pcard-desc">Intricately carved or sleek modern-finish solid teak doors — built to impress and last a lifetime.</p>
+        <div class="pcard-tags"><span class="pcard-tag">Interior</span><span class="pcard-tag">Exterior</span><span class="pcard-tag">Custom Carvings</span></div>
+      </div>
+    </div>
+
+    <!-- Door Frames -->
+    <div class="pcard fi" data-cat="doors">
+      <div class="pcard-overlay">
+        <span class="pcard-overlay-title">Teak Door Frames</span>
+        <span class="pcard-overlay-action" onclick="enquireWA('Teak Door Frames')">Enquire on WhatsApp</span>
+      </div>
+      <img class="pcard-img" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&auto=format&fit=crop&q=75" alt="Teak door frame interior" loading="lazy">
+      <div class="pcard-body">
+        <p class="pcard-cat">Doors & Frames</p>
+        <h3 class="pcard-title">Teak Door Frames</h3>
+        <p class="pcard-desc">Precision-crafted door frames in premium teak — warp-resistant, elegantly finished, all standard sizes available.</p>
+        <div class="pcard-tags"><span class="pcard-tag">All Sizes</span><span class="pcard-tag">Polished Finish</span></div>
+      </div>
+    </div>
+
+    <!-- Dining Table -->
+    <div class="pcard fi" data-cat="tables">
+      <div class="pcard-overlay">
+        <span class="pcard-overlay-title">Teak Dining Tables</span>
+        <span class="pcard-overlay-action" onclick="enquireWA('Teak Dining Table')">Enquire on WhatsApp</span>
+      </div>
+      <img class="pcard-img" src="https://images.unsplash.com/photo-1617806118233-18e1de247200?w=600&auto=format&fit=crop&q=75" alt="Teak wood dining table" loading="lazy">
+      <div class="pcard-body">
+        <p class="pcard-cat">Tables</p>
+        <h3 class="pcard-title">Teak Dining Tables</h3>
+        <p class="pcard-desc">Solid teak dining tables — the centrepiece of your home, built sturdy and finished beautifully to seat family for generations.</p>
+        <div class="pcard-tags"><span class="pcard-tag">4 Seater</span><span class="pcard-tag">6 Seater</span><span class="pcard-tag">8 Seater</span></div>
+      </div>
+    </div>
+
+    <!-- Box Bed -->
+    <div class="pcard fi" data-cat="beds">
+      <div class="pcard-overlay">
+        <span class="pcard-overlay-title">Teak Box Beds</span>
+        <span class="pcard-overlay-action" onclick="enquireWA('Teak Box Bed')">Enquire on WhatsApp</span>
+      </div>
+      <img class="pcard-img" src="https://images.unsplash.com/photo-1505693314120-0d443867891c?w=600&auto=format&fit=crop&q=75" alt="Teak wood bed" loading="lazy">
+      <div class="pcard-body">
+        <p class="pcard-cat">Beds</p>
+        <h3 class="pcard-title">Teak Box Beds</h3>
+        <p class="pcard-desc">Spacious storage box beds in solid teak with smooth mechanisms — timeless design meets smart utility.</p>
+        <div class="pcard-tags"><span class="pcard-tag">King</span><span class="pcard-tag">Queen</span><span class="pcard-tag">Storage</span></div>
+      </div>
+    </div>
+
+    <!-- Designer Bed -->
+    <div class="pcard fi" data-cat="beds">
+      <div class="pcard-overlay">
+        <span class="pcard-overlay-title">Designer Teak Beds</span>
+        <span class="pcard-overlay-action" onclick="enquireWA('Designer Teak Bed')">Enquire on WhatsApp</span>
+      </div>
+      <img class="pcard-img" src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600&auto=format&fit=crop&q=75" alt="Designer teak bed" loading="lazy">
+      <div class="pcard-body">
+        <p class="pcard-cat">Beds</p>
+        <h3 class="pcard-title">Designer Teak Beds</h3>
+        <p class="pcard-desc">From ornate carved headboards to clean contemporary frames — every bed crafted for restful luxury.</p>
+        <div class="pcard-tags"><span class="pcard-tag">Single</span><span class="pcard-tag">Double</span><span class="pcard-tag">Custom</span></div>
+      </div>
+    </div>
+
+    <!-- Mandir -->
+    <div class="pcard fi" data-cat="temple">
+      <div class="pcard-overlay">
+        <span class="pcard-overlay-title">Wooden Mandirs</span>
+        <span class="pcard-overlay-action" onclick="enquireWA('Wooden Mandir / Temple')">Enquire on WhatsApp</span>
+      </div>
+      <img class="pcard-img" src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=600&auto=format&fit=crop&q=75" alt="Wooden temple mandir" loading="lazy">
+      <div class="pcard-body">
+        <p class="pcard-cat">Mandirs</p>
+        <h3 class="pcard-title">Wooden Temples (Mandirs)</h3>
+        <p class="pcard-desc">Divinely crafted wooden mandirs in solid teak — intricate carvings, arched rooftops, sacred proportions.</p>
+        <div class="pcard-tags"><span class="pcard-tag">Floor Mandir</span><span class="pcard-tag">Wall Mounted</span><span class="pcard-tag">Custom</span></div>
+      </div>
+    </div>
+
+    <!-- Center Table -->
+    <div class="pcard fi" data-cat="tables">
+      <div class="pcard-overlay">
+        <span class="pcard-overlay-title">Center Tables</span>
+        <span class="pcard-overlay-action" onclick="enquireWA('Center Table / Teapoy')">Enquire on WhatsApp</span>
+      </div>
+      <img class="pcard-img" src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=600&auto=format&fit=crop&q=75" alt="Teak center table teapoy" loading="lazy">
+      <div class="pcard-body">
+        <p class="pcard-cat">Tables</p>
+        <h3 class="pcard-title">Center Tables (Teapoy)</h3>
+        <p class="pcard-desc">Elegant teak center tables in classic, carved, and contemporary styles — the perfect living room accent.</p>
+        <div class="pcard-tags"><span class="pcard-tag">Glass Top</span><span class="pcard-tag">Carved</span><span class="pcard-tag">Plain</span></div>
+      </div>
+    </div>
+
+    <!-- Custom -->
+    <div class="pcard fi" data-cat="custom">
+      <div class="pcard-overlay">
+        <span class="pcard-overlay-title">Custom Furniture</span>
+        <span class="pcard-overlay-action" onclick="enquireWA('Custom Teak Furniture')">Enquire on WhatsApp</span>
+      </div>
+      <img class="pcard-img" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&auto=format&fit=crop&q=75" alt="Custom teak furniture" loading="lazy">
+      <div class="pcard-body">
+        <p class="pcard-cat">Custom Furniture</p>
+        <h3 class="pcard-title">Custom Teak Pieces</h3>
+        <p class="pcard-desc">Wardrobes, bookshelves, sofas, or anything you imagine — crafted entirely to your specifications from premium teak.</p>
+        <div class="pcard-tags"><span class="pcard-tag">Any Design</span><span class="pcard-tag">Any Size</span><span class="pcard-tag">Your Vision</span></div>
+      </div>
+    </div>
+
+    <!-- CTA Card -->
+    <div class="pcard fi" data-cat="all" style="background:var(--wood-dark);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 28px;cursor:pointer" onclick="enquireWA('General enquiry')">
+      <div style="width:52px;height:52px;border:1px solid rgba(180,130,60,.3);display:flex;align-items:center;justify-content:center;margin-bottom:20px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(180,130,60,.8)" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </div>
+      <p style="font-family:'Playfair Display',serif;font-size:18px;color:var(--cream);margin-bottom:8px;font-style:italic">Something Else?</p>
+      <p style="font-size:12px;color:rgba(250,245,238,.4);line-height:1.7;margin-bottom:20px">We craft any furniture you can imagine. Tap to enquire.</p>
+      <span style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-light);border:1px solid rgba(180,130,60,.3);padding:8px 18px">Chat on WhatsApp</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALLERY STRIP -->
+<div class="gallery-strip">
+  <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=600&auto=format&fit=crop&q=70" alt="Wood furniture interior" loading="lazy">
+  <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&auto=format&fit=crop&q=70" alt="Luxury sofa wood furniture" loading="lazy">
+  <img src="https://images.unsplash.com/photo-1538688525198-9b88f6f53126?w=600&auto=format&fit=crop&q=70" alt="Teak wood texture close up" loading="lazy">
+  <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=600&auto=format&fit=crop&q=70" alt="Bedroom wooden furniture" loading="lazy">
+  <img src="https://images.unsplash.com/photo-1506439773649-6e0eb8cfb237?w=600&auto=format&fit=crop&q=70" alt="Wooden dining area" loading="lazy">
+</div>
+
+<!-- CRAFTSMANSHIP -->
+<section class="craft-wrap" id="craft">
+  <p class="eyebrow" style="color:var(--gold-light)">How We Work</p>
+  <div style="width:44px;height:2px;background:var(--gold);margin:14px auto 28px"></div>
+  <h2 class="sec-title" style="color:var(--cream)">Our <em>Craftsmanship</em> Process</h2>
+  <p class="sec-sub">Every piece goes through a rigorous, time-honoured process to ensure quality that outlasts generations.</p>
+  <div class="craft-steps">
+    <div class="cstep fi"><div class="cstep-num">01</div><h3 class="cstep-title">Wood Selection</h3><p class="cstep-desc">Hand-picked Grade-A teak logs inspected for grain, density, and moisture content.</p></div>
+    <div class="cstep fi"><div class="cstep-num">02</div><h3 class="cstep-title">Seasoning & Drying</h3><p class="cstep-desc">Timber is seasoned and kiln-dried to eliminate moisture — preventing future warping.</p></div>
+    <div class="cstep fi"><div class="cstep-num">03</div><h3 class="cstep-title">Master Crafting</h3><p class="cstep-desc">Skilled artisans shape, carve, and join every piece by hand with decades of expertise.</p></div>
+    <div class="cstep fi"><div class="cstep-num">04</div><h3 class="cstep-title">Finishing & Delivery</h3><p class="cstep-desc">Multiple coats of premium polish applied, quality inspected, delivered with care.</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-wrap" id="testimonials" style="padding-bottom:80px">
+  <div class="fi" style="margin-bottom:48px">
+    <p class="eyebrow">Happy Customers</p>
+    <div class="gold-bar"></div>
+    <h2 class="sec-title">What Our <em>Customers</em> Say</h2>
+  </div>
+  <div class="testi-track fi">
+    <div class="tcard"><div class="tcard-stars">★★★★★</div><p class="tcard-text">"The teak door we ordered is absolutely stunning. The craftsmanship is flawless — every neighbour who visits admires it."</p><div class="tcard-author"><div class="tcard-avatar">RD</div><div><div class="tcard-name">Ramesh Deshmukh</div><div class="tcard-loc">Amravati, Maharashtra</div></div></div></div>
+    <div class="tcard"><div class="tcard-stars">★★★★★</div><p class="tcard-text">"We ordered a full bedroom set and a mandir. Both exceeded our expectations. Sanjay ji's team is professional and caring."</p><div class="tcard-author"><div class="tcard-avatar">PS</div><div><div class="tcard-name">Priya Sharma</div><div class="tcard-loc">Nagpur, Maharashtra</div></div></div></div>
+    <div class="tcard"><div class="tcard-stars">★★★★★</div><p class="tcard-text">"Got a custom box bed made exactly as I designed. The teak quality and polish work is incredible. Highly recommended!"</p><div class="tcard-author"><div class="tcard-avatar">AK</div><div><div class="tcard-name">Ajay Kulkarni</div><div class="tcard-loc">Amravati, Maharashtra</div></div></div></div>
+    <div class="tcard"><div class="tcard-stars">★★★★★</div><p class="tcard-text">"The dining table is a masterpiece. Solid, beautiful, built to last forever. Our family gathers around it every day with joy."</p><div class="tcard-author"><div class="tcard-avatar">MJ</div><div><div class="tcard-name">Meena Joshi</div><div class="tcard-loc">Yavatmal, Maharashtra</div></div></div></div>
+    <div class="tcard"><div class="tcard-stars">★★★★★</div><p class="tcard-text">"Ordered a beautiful wooden mandir — the carving detail is extraordinary. Feels like a true heirloom piece in our home."</p><div class="tcard-author"><div class="tcard-avatar">SK</div><div><div class="tcard-name">Sunita Kapse</div><div class="tcard-loc">Amravati, Maharashtra</div></div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-wrap" id="contact">
+  <div class="contact-info fi">
+    <p class="eyebrow">Get In Touch</p>
+    <div class="gold-bar"></div>
+    <h2>Visit Us or <em>Reach Out</em></h2>
+    <p>Stop by our workshop at Nehru Timber Market or contact us anytime. We're happy to discuss your requirements and provide a free consultation and quote.</p>
+    <div class="ccontacts">
+      <a href="tel:+917887348034" class="ccard">
+        <div class="ccard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.38 2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.77-.77a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div><div class="ccard-label">Call / WhatsApp (Primary)</div><div class="ccard-val">+91 78873 48034</div></div>
+      </a>
+      <a href="tel:+919823792552" class="ccard">
+        <div class="ccard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.38 2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.77-.77a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div><div class="ccard-label">Call (Alternate 1)</div><div class="ccard-val">+91 98237 92552</div></div>
+      </a>
+      <a href="tel:+919130851744" class="ccard">
+        <div class="ccard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.38 2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.77-.77a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div><div class="ccard-label">Call (Alternate 2)</div><div class="ccard-val">+91 91308 51744</div></div>
+      </a>
+      <div class="ccard" style="cursor:default">
+        <div class="ccard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><div class="ccard-label">Workshop Address</div><div class="ccard-val">Gandhi Nagar, Nehru Timber Market,<br>Amravati, Maharashtra</div></div>
+      </div>
+    </div>
+    <a href="https://wa.me/917887348034?text=Hello%20Sanjay%20Saw%20Mill%2C%20I%20am%20interested%20in%20your%20teak%20wood%20furniture.%20Please%20share%20more%20details." target="_blank" class="wa-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+      Chat on WhatsApp
+    </a>
+  </div>
+
+  <div class="cform fi">
+    <h3>Send an Enquiry</h3>
+    <div class="frow">
+      <div class="fgroup"><label>Your Name</label><input type="text" id="fn" placeholder="Ramesh Deshmukh"></div>
+      <div class="fgroup"><label>Phone Number</label><input type="tel" id="fp" placeholder="+91 98765 43210"></div>
+    </div>
+    <div class="fgroup"><label>Product Interest</label>
+      <select id="fpr">
+        <option value="">Select a product</option>
+        <option>Solid Teak Doors</option>
+        <option>Teak Door Frames</option>
+        <option>Teak Dining Table</option>
+        <option>Box Bed / Designer Bed</option>
+        <option>Wooden Mandir (Temple)</option>
+        <option>Center Table (Teapoy)</option>
+        <option>Custom Furniture</option>
+        <option>Other / Multiple Items</option>
+      </select>
+    </div>
+    <div class="fgroup"><label>Message / Requirements</label><textarea id="fm" placeholder="Describe what you're looking for — dimensions, finish, budget, or any specific design ideas..."></textarea></div>
+    <button class="fsub" onclick="submitWA()">Send via WhatsApp →</button>
+    <div class="fsuccess" id="fsuccess">✓ Opening WhatsApp with your message! We'll respond within a few hours.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Sanjay <span>Saw Mill</span></div>
+      <p class="footer-tagline">Premium teak wood furniture crafted with heart and tradition. Gandhi Nagar, Nehru Timber Market, Amravati, Maharashtra.</p>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:20px">
+        <a href="tel:+917887348034" style="color:rgba(180,130,60,.6);font-size:12px;text-decoration:none">📞 +91 78873 48034</a>
+        <a href="tel:+919823792552" style="color:rgba(180,130,60,.6);font-size:12px;text-decoration:none">📞 +91 98237 92552</a>
+        <a href="tel:+919130851744" style="color:rgba(180,130,60,.6);font-size:12px;text-decoration:none">📞 +91 91308 51744</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#products">Wooden Doors</a></li>
+        <li><a href="#products">Door Frames</a></li>
+        <li><a href="#products">Dining Tables</a></li>
+        <li><a href="#products">Beds & Box Beds</a></li>
+        <li><a href="#products">Wooden Mandirs</a></li>
+        <li><a href="#products">Center Tables</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#craft">Craftsmanship</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="https://wa.me/917887348034" target="_blank">WhatsApp Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Sanjay Saw Mill, Amravati. All rights reserved.</p>
+    <p class="footer-copy" style="opacity:.35">Handcrafted with ♥ in Maharashtra</p>
+  </div>
+</footer>
+
+<script>
+  // Fade-in on scroll
+  const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);} }), {threshold:.1});
+  document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+
+  // Product category filter
+  function filterCat(btn, cat) {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.pcard').forEach(c => {
+      const dc = c.getAttribute('data-cat') || '';
+      c.style.display = (cat === 'all' || dc.includes(cat)) ? '' : 'none';
+    });
+  }
+
+  // WhatsApp enquiry from product card hover
+  function enquireWA(product) {
+    const msg = encodeURIComponent('Hello Sanjay Saw Mill, I am interested in: ' + product + '. Please share more details about pricing and availability.');
+    window.open('https://wa.me/917887348034?text=' + msg, '_blank');
+  }
+
+  // Form submit — sends to WhatsApp
+  function submitWA() {
+    const name = document.getElementById('fn').value.trim();
+    const phone = document.getElementById('fp').value.trim();
+    const product = document.getElementById('fpr').value;
+    const msg = document.getElementById('fm').value.trim();
+    if (!name || !phone) { alert('Please enter your name and phone number.'); return; }
+    const wa = 'Hello Sanjay Saw Mill!' +
+            '\n\nName: ' + name +
+            '\nPhone: ' + phone +
+            (product ? '\nProduct Interest: ' + product : '') +
+            (msg ? '\nMessage: ' + msg : '') +
+            '\n\nI found you via your website.';
+    window.open('https://wa.me/917887348034?text=' + encodeURIComponent(wa), '_blank');
+    document.getElementById('fsuccess').style.display = 'block';
+    document.getElementById('fn').value = '';
+    document.getElementById('fp').value = '';
+    document.getElementById('fpr').value = '';
+    document.getElementById('fm').value = '';
+    setTimeout(() => document.getElementById('fsuccess').style.display = 'none', 6000);
+  }
+
+  // Nav background on scroll
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.background = window.scrollY > 60 ? 'rgba(10,4,1,.98)' : 'rgba(20,8,2,.94)';
+  });
+</script>
+</body>
+</html>
